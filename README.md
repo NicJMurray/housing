@@ -6,7 +6,7 @@ Production address: **https://finance.njmurray.com/**. Source: `NicJMurray/housi
 
 Compare a shared rental with investing, an older Southwark flat, and a new-build flat financed using the announced Your First Home equity loan. Explore 5–15 years from a common September 2027 start, monthly affordability, after-sale wealth, real wealth, stress presets, break-even conditions and a sensitivity heatmap. Every scenario invests monthly surplus and pays all upfront costs from the same capital.
 
-The public page starts with **illustrative example figures**, not a real person's finances. Visitors' changes are stored only in their browser. Optional settings links encode inputs in the URL fragment, which is not sent in HTTP requests; anyone given the link can read those inputs. There are no analytics, accounts, server-side financial records or external runtime scripts.
+The simulator starts with **illustrative example figures**, not a real person's finances. Visitors' changes are stored only in their browser. Optional settings links encode inputs in the URL fragment, which is not sent in HTTP requests; anyone given the link can read those inputs. The site requires the shared njmurray.com admin credentials. Financial settings remain in the visitor's browser, with no server-side financial records.
 
 ## Development
 
@@ -20,7 +20,7 @@ npm run dev
 
 This project reuses the existing Pages Git integration, the same deployment path as the homepage. It does not require a separate Workers Builds credential.
 
-The production assets are already plain HTML/CSS/JavaScript in `dist/`. The build checks syntax, runs the financial tests, validates the asset allowlist and checks the Pages configuration. No frontend bundler is needed.
+The production assets are already plain HTML/CSS/JavaScript in `dist/`, with an advanced Pages Worker requiring a valid login before serving any asset. The build checks syntax, runs the financial tests, validates the asset allowlist and checks the Pages configuration. No frontend bundler is needed.
 
 | Path | Purpose |
 | --- | --- |
