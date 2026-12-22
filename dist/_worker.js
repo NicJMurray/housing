@@ -88,7 +88,13 @@ export default {
   const response=await env.ASSETS.fetch(request);
   const headers=new Headers(response.headers);
   for(const [name,value] of Object.entries(privateHeaders))headers.set(name,value);
-  headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'");
-  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+  headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' https://collect.njmurray.com/tracker.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://collect.njmurray.com/event; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'");
+  let body=response.body;
+  // Only after the existing server-side authentication check. Finance analytics are host-only.
+  if(request.method==='GET'&&response.ok&&headers.get('Content-Type')?.includes('text/html')){
+   body=(await response.text()).replace('</head>','<script defer src="https://collect.njmurray.com/tracker.js"></script></head>');
+   headers.delete('Content-Length');headers.delete('ETag');
+  }
+  return new Response(body,{status:response.status,statusText:response.statusText,headers});
  }
 };
